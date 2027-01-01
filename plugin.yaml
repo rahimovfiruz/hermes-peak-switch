@@ -1,0 +1,29 @@
+name: peak-switch
+version: 3.0.0
+description: "During DeepSeek's peak hours, moves DeepSeek work from any provider to the model you pick on any connected provider: main chat, subagents, auxiliary tasks, fallback models and Mixture of Agents presets. Providers and their models are picked on the Peak Switch page of Hermes Desktop, from each provider's current list, or with /peak."
+manifest_version: 2
+requires_hermes: ">=0.22.5"
+license: MIT
+tags:
+  - deepseek
+  - cost
+  - models
+  - desktop
+provides_middleware:
+  - llm_request
+provides_hooks:
+  - post_api_request
+  - post_auxiliary_call
+config_schema:
+  enabled:
+    type: bool
+    default: true
+    description: Switch models during DeepSeek peak hours.
+  skip_cn_holidays:
+    type: bool
+    default: true
+    description: Treat Chinese public holidays as off-peak (DeepSeek's own pricing does).
+  aux_switch:
+    type: bool
+    default: true
+    description: Move auxiliary tasks that run on DeepSeek to your peak model for the peak window (config.yaml is changed, then restored).

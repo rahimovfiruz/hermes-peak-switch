@@ -1,0 +1,8 @@
+{
+  "name": "peak-switch",
+  "label": "Peak Switch",
+  "description": "Backend of the Desktop panel. No web dashboard tab.",
+  "version": "3.0.0",
+  "tab": { "path": "/peak-switch", "hidden": true },
+  "api": "plugin_api.py"
+}
